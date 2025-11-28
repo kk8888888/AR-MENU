@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 全息手势菜单</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 摄像头视频背景 -->
+    <video id="webcam" autoplay playsinline></video>
+
+    <!-- MediaPipe 手部追踪 Canvas -->
+    <canvas id="handCanvas"></canvas>
+
+    <!-- Three.js 3D 渲染容器 -->
+    <div id="threejs-container"></div>
+
+    <!-- UI 控制面板 -->
+    <div class="control-panel">
+        <div class="panel-header">
+            <h1>🌟 全息菜单系统</h1>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span id="statusText">初始化中...</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>手势控制</h2>
+            <div class="gesture-item">
+                <span class="gesture-icon">👆</span>
+                <div class="gesture-desc">
+                    <strong>指针</strong>
+                    <p>伸出食指移动光标</p>
+                </div>
+            </div>
+            <div class="gesture-item">
+                <span class="gesture-icon">🤏</span>
+                <div class="gesture-desc">
+                    <strong>选择</strong>
+                    <p>拇指和食指捏合点击</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-display">
+            <div class="info-item">
+                <span class="info-label">手势状态:</span>
+                <span class="info-value" id="gestureStatus">等待中</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认对话框 -->
+    <div class="selection-popup" id="selectionPopup">
+        <div class="popup-content">
+            <h3 id="popupTitle">菜品名称</h3>
+            <p class="popup-price" id="popupPrice">¥0</p>
+            <p class="popup-desc" id="popupDesc">描述信息</p>
+
+            <div class="quantity-selector">
+                <button class="qty-btn" onclick="changeQuantity(-1)">−</button>
+                <span class="qty-display" id="quantityDisplay">1</span>
+                <button class="qty-btn" onclick="changeQuantity(1)">+</button>
+            </div>
+
+            <div class="popup-buttons">
+                <button class="btn-confirm" onclick="confirmAddToCart()">✓ 确认加入</button>
+                <button class="btn-cancel" onclick="cancelSelection()">✗ 取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 购物篮 -->
+    <div class="shopping-cart">
+        <div class="cart-header">
+            <h2>🛒 购物篮</h2>
+            <button class="cart-clear-btn" onclick="clearCart()">清空</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">购物篮是空的</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>总计:</span>
+                <span class="total-price" id="totalPrice">¥0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>正在启动摄像头和手部追踪...</p>
+    </div>
+
+    <!-- 引入库 -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
